@@ -1,54 +1,75 @@
-# Remotion video
+# ShortsIA
 
-<p align="center">
-  <a href="https://github.com/remotion-dev/logo">
-    <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="https://github.com/remotion-dev/logo/raw/main/animated-logo-banner-dark.apng">
-      <img alt="Animated Remotion Logo" src="https://github.com/remotion-dev/logo/raw/main/animated-logo-banner-light.gif">
-    </picture>
-  </a>
-</p>
+Generador de vídeos verticales tipo Shorts con escenas ilustradas, textos animados y narración en español. El proyecto usa Claude para crear el guion, Edge TTS para la voz y Remotion para montar y renderizar el vídeo.
 
-Welcome to your Remotion project!
+## Requisitos
 
-## Commands
+- Node.js `20.19+`, `22.13+` o `24+`.
+- npm.
+- Una clave de API de Anthropic para generar guiones.
+- Conexión a Internet para generar el guion y la narración.
 
-**Install Dependencies**
+## Instalación
 
-```console
-npm i --loglevel=error
+Desde PowerShell, en la carpeta del proyecto:
+
+```powershell
+npm install
+Copy-Item .env.example .env
 ```
 
-**Start Preview**
+Abre `.env` y añade tu clave:
 
-```console
+```dotenv
+ANTHROPIC_API_KEY=tu_clave_de_anthropic
+```
+
+No compartas ni subas `.env` a Git. No hace falta una clave de Pixabay.
+
+## Ver la composición
+
+```powershell
 npm run dev
 ```
 
-**Render video**
+Se abrirá Remotion Studio en el navegador. La vista previa muestra la composición de ejemplo definida en `src\Root.tsx`.
 
-```console
-npx remotion render
+## Generar un Short
+
+Pasa el tema o la idea del vídeo entre comillas:
+
+```powershell
+node --env-file=.env generar.mjs "Datos curiosos sobre los pulpos"
 ```
 
-**Upgrade Remotion**
+El proceso genera un guion por escenas, crea la narración en español y renderiza el vídeo. Los archivos generados son:
 
-```console
-npx remotion upgrade
+- `props.json`: textos, escenas y tiempos del vídeo.
+- `public\audio\`: archivos de narración.
+- `out\video.mp4`: vídeo final.
+
+Si Windows no permite reemplazar `out\video.mp4` porque está abierto en un reproductor o en otra aplicación, cierra esa aplicación y vuelve a intentarlo. El generador también puede guardar el nuevo render con un nombre alternativo dentro de `out\`.
+
+## Renderizar de nuevo
+
+Si ya existen `props.json` y los audios, puedes renderizar sin volver a generar el guion:
+
+```powershell
+npx remotion render Story out\video-final.mp4 --props=.\props.json
 ```
 
-## Docs
+## Comprobaciones
 
-Get started with Remotion by reading the [fundamentals page](https://www.remotion.dev/docs/the-fundamentals).
+```powershell
+npm run lint
+npm run build
+```
 
-## Help
+`lint` ejecuta ESLint y TypeScript. `build` crea el bundle web de Remotion Studio; para exportar un MP4, usa el comando de renderizado anterior o genera un Short.
 
-We provide help on our [Discord server](https://discord.gg/6VzzNDwUwV).
+## Estructura del proyecto
 
-## Issues
-
-Found an issue with Remotion? [File an issue here](https://github.com/remotion-dev/remotion/issues/new).
-
-## License
-
-Note that for some entities a company license is needed. [Read the terms here](https://github.com/remotion-dev/remotion/blob/main/LICENSE.md).
+- `src\Story.tsx`: composición, ilustraciones y animaciones.
+- `src\Root.tsx`: registro de la composición y valores de ejemplo.
+- `generar.mjs`: generación del guion, voz, props y render.
+- `public\audio\`, `props.json` y `out\`: archivos generados localmente y excluidos de Git.

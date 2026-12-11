@@ -1,7 +1,23 @@
-node_modules
-dist
-.DS_Store
-.env
+node_modules/
+dist/
+build/
+coverage/
+out/
+.agents/
+.claude/
 
-# Ignore the output video from Git but not videos you import into src/.
-out
+# Local secrets
+.env
+.env.*
+!.env.example
+
+# Generated narration, source clips, and scene props
+public/audio/
+public/clips/
+props.json
+
+# Remotion and OS temporary files
+*.remotion-in-progress
+*.log
+.DS_Store
+Thumbs.db
